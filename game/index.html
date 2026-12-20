@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinderline Skimmer — Hold the Canyon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="720"></canvas>
+
+  <section id="menu" class="overlay">
+    <div class="panel menu-panel">
+      <p class="kicker">🔥 &nbsp;Vermilion Canyon Fire Service · last light alarm</p>
+      <h1>CINDERLINE<br><span>SKIMMER</span></h1>
+      <p class="sub">Hold the canyon</p>
+      <p class="story">Eight fires are climbing the red-rock walls. Skim the river to
+        fill your belly tank, drop on each glowing target ring, ride the fire
+        thermals — then bring the Skimmer home to Runway 09.</p>
+      <div class="diffs" role="group" aria-label="Difficulty">
+        <button class="diff" data-diff="ember">🌡 Ember<small>calm air · wide drops</small></button>
+        <button class="diff sel" data-diff="blaze">🔥 Blaze<small>gusts · standard</small></button>
+        <button class="diff" data-diff="inferno">🌋 Inferno<small>hard wind · tight drops</small></button>
+      </div>
+      <button id="start-btn">▶ &nbsp;Roll for takeoff</button>
+      <div class="controls">
+        <span><b>Mouse</b> steer</span><span><b>←→↑↓</b> bank &amp; pitch</span>
+        <span><b>W / S</b> throttle</span><span><b>A / D</b> rudder</span>
+        <span><b>Space</b> drop water</span><span><b>Shift</b> boost</span>
+        <span><b>B</b> airbrake</span><span><b>C</b> cockpit</span>
+        <span><b>P</b> pause</span><span><b>M</b> mute</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="overlay hidden">
+    <div class="panel end-panel">
+      <p class="kicker" id="end-kicker">Vermilion Canyon Fire Service</p>
+      <h2 id="end-title">CANYON HELD</h2>
+      <p class="story" id="end-story"></p>
+      <div class="pips" id="end-pips" aria-label="Fires extinguished"></div>
+      <div class="stats" id="end-stats"></div>
+      <button id="again-btn">↻ &nbsp;Fly the line again</button>
+      <button id="menu-btn" class="ghost">Back to the fire station</button>
+    </div>
+  </section>
+
+  <div id="toast" class="hidden"></div>
+  <div id="paused" class="hidden">⏸ PAUSED — press P to resume</div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

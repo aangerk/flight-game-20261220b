@@ -1,0 +1,75 @@
+/* Cinderline Skimmer — page shell. The game itself is painted on the canvas;
+   this sheet only frames the stage and the menu / results overlays. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #1a0d12; }
+body {
+  display: grid; place-items: center; overflow: hidden;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; color: #fff3e2;
+}
+#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; }
+#sky { width: 100%; height: 100%; display: block; background: #2a1420; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; }
+.hidden { display: none !important; }
+.panel {
+  width: min(560px, 86%); padding: 26px 34px 22px; text-align: center;
+  background: linear-gradient(165deg, rgba(43,16,18,.88), rgba(24,10,20,.86));
+  border: 1px solid rgba(255,170,90,.45); border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,220,180,.25);
+  backdrop-filter: blur(3px);
+}
+.menu-panel { margin-left: -38%; }
+.kicker { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #ffb37a; }
+h1 { font-size: 58px; line-height: .95; letter-spacing: .04em; margin: 8px 0 2px;
+  color: #fff6e8; text-shadow: 0 3px 0 #8a2c14, 0 10px 28px rgba(0,0,0,.5); }
+h1 span { color: #ff8a3d; }
+h2 { font-size: 40px; letter-spacing: .05em; margin: 8px 0 4px; color: #fff6e8;
+  text-shadow: 0 3px 0 #8a2c14; }
+.sub { font-size: 17px; letter-spacing: .34em; text-transform: uppercase; color: #ffd9a8; }
+.story { margin: 14px auto 16px; font-size: 15px; line-height: 1.5; color: #ffe9d2; max-width: 46ch; }
+.diffs { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
+.diff {
+  flex: 1; padding: 9px 4px; border-radius: 10px; cursor: pointer;
+  background: rgba(255,190,120,.10); color: #ffe9d2;
+  border: 1px solid rgba(255,170,90,.35); font: inherit; font-size: 14px; font-weight: 600;
+}
+.diff small { display: block; font-size: 11px; font-weight: 400; color: #ffcf9e; margin-top: 2px; }
+.diff.sel { background: rgba(255,120,40,.32); border-color: #ffb37a; }
+#start-btn, #again-btn {
+  width: 100%; padding: 13px; border: 0; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(180deg, #ff9a3d, #e85d1e); color: #fff8ee;
+  font: inherit; font-size: 18px; font-weight: 800; letter-spacing: .03em;
+  box-shadow: 0 8px 24px rgba(232,93,30,.45);
+}
+#start-btn:hover, #again-btn:hover { filter: brightness(1.08); }
+.ghost {
+  margin-top: 9px; width: 100%; padding: 10px; border-radius: 12px; cursor: pointer;
+  background: transparent; color: #ffd9a8; border: 1px solid rgba(255,170,90,.4);
+  font: inherit; font-size: 14px;
+}
+.controls {
+  margin-top: 15px; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center;
+  font-size: 12px; color: #ffcf9e;
+}
+.controls b { color: #fff3e2; }
+.pips { display: flex; gap: 7px; justify-content: center; margin: 6px 0 14px; }
+.pips i {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font-style: normal; font-size: 12px; font-weight: 800;
+  border: 2px solid rgba(255,170,90,.5); color: #ffcf9e; background: rgba(0,0,0,.25);
+}
+.pips i.done { background: #2e9db8; border-color: #aee9f5; color: #eafcff; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.stats div { background: rgba(255,190,120,.10); border: 1px solid rgba(255,170,90,.25);
+  border-radius: 10px; padding: 9px; }
+.stats b { display: block; font-size: 22px; color: #fff6e8; }
+.stats span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #ffcf9e; }
+#toast {
+  position: absolute; left: 50%; top: 15%; transform: translateX(-50%);
+  padding: 10px 22px; border-radius: 999px; font-size: 17px; font-weight: 700;
+  background: rgba(30,12,16,.78); border: 1px solid rgba(255,180,100,.55); color: #fff3e2;
+  pointer-events: none; white-space: nowrap;
+}
+#paused {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(16,6,12,.45); font-size: 30px; font-weight: 800; letter-spacing: .1em;
+}
